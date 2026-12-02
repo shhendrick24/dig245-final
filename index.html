@@ -73,8 +73,46 @@
     </div>
 
     <div id="dataScreen" class="container" hidden>
-        <h1>Here's what we collected.</h1>
-        <div id="dataList"></div>
+        <h1 id="dataHeadline">Here's what we collected.</h1>
+
+        <div class="data-item" hidden>
+            <p class="data-label">Where you are</p>
+            <p class="data-value" id="timeValue"></p>
+            <p class="data-how">How: your browser tells every site your time zone.</p>
+            <p class="data-stop">Stop it: Tor Browser hides your time zone.</p>
+        </div>
+
+        <div class="data-item" hidden>
+            <p class="data-label">Your cookie choice</p>
+            <p class="data-value" id="cookieValue"></p>
+            <p class="data-how">How: we timed how long you took to decide.</p>
+            <p class="data-stop">Stop it: rejecting limits what's saved and shared, not what we see while you're here.
+            </p>
+        </div>
+
+        <div class="data-item" hidden>
+            <p class="data-label">What caught your eye</p>
+            <p class="data-value" id="hoverValue"></p>
+            <p class="data-how">How: we measured how long your mouse rested on each product.</p>
+            <p class="data-stop">Stop it: only turning off JavaScript, which breaks most sites.</p>
+        </div>
+
+        <div class="data-item" hidden>
+            <p class="data-label">Your cart</p>
+            <p class="data-value" id="cartValue"></p>
+            <p class="data-how">How: every "Add to cart" click is recorded, even if you never buy.</p>
+            <p class="data-stop">Stop it: a private window keeps us from linking this to you later.</p>
+        </div>
+
+        <div class="data-item" hidden>
+            <p class="data-label">Who you are</p>
+            <p class="data-value" id="nameValue"></p>
+            <p class="data-how">How: we saved what you typed at checkout.</p>
+            <p class="data-stop">Stop it: some sites save what you type before you press submit. Don't type until you
+                trust them.</p>
+        </div>
+
+        <button id="nextData" type="button">Show me more</button>
     </div>
 
     <div id="about" class="container" hidden>

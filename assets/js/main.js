@@ -49,7 +49,7 @@ function showDataScreen() {
 
 // when they click Place order
 placeOrderButton.onclick = function (event) {
-    event.stopPropagation();  
+    event.stopPropagation();
 
     store.hidden = true;
     stopScreen.hidden = false;
@@ -65,30 +65,79 @@ document.onclick = function () {
     }
 };
 
-// [AI-Assisted: Copilot SDK in VS Code | 2026-11-09]
-// Intent: Create the catalog data and render each item with a button that adds it to the cart.
-// The product array defines the available items, and each product is displayed as a text line with an action button.
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-01]
+// Intent: Render products as cards, with hover tracking and a cart count + total
 let products = [
-    { name: "Wireless earbuds", price: 49 },
-    { name: "Phone charger", price: 15 },
-    { name: "Coffee maker", price: 89 },
-    { name: "Yoga mat", price: 30 }
+    { name: "Wireless earbuds", price: 49, label: "For you", image: "assets/img/..." },
+    { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/..." },
+    { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/..." },
+    { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/..." }
 ];
 
-let cart = [];
 let productList = document.getElementById("products");
+let cartText = document.getElementById("cart");
+let cartCount = document.getElementById("cartCount");
+
+function updateCart() {
+    let names = [];
+    let total = 0;
+    for (let i = 0; i < cart.length; i++) {
+        names.push(cart[i].name);
+        total += cart[i].price;
+    }
+    cartCount.textContent = cart.length;
+    if (cart.length === 0) {
+        cartText.textContent = "Your cart is empty.";
+    } else {
+        cartText.textContent = names.join(", ") + " — Total: $" + total;
+    }
+}
 
 for (let i = 0; i < products.length; i++) {
     let product = products[i];
-    let line = document.createElement("p");
-    line.textContent = product.name + " - $" + product.price + " ";
+    let col = document.createElement("div");
+    col.className = "col-6 col-md-3";
+
+    let card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+        <h3>${product.label}</h3>
+        <img src="${product.image}" alt="${product.name}">
+        <p>${product.name} – $${product.price}</p>
+    `;
 
     let button = document.createElement("button");
+    button.type = "button";
     button.textContent = "Add to cart";
     button.onclick = function () {
-        cart.push(product.name);
-        document.getElementById("cart").textContent = "In your cart: " + cart.join(", ");
+        cart.push(product);
+        updateCart();
     };
-    line.appendChild(button);
-    productList.appendChild(line);
+    card.appendChild(button);
+
+
+    let hoverStart = 0;
+    card.onmouseenter = function () {
+        hoverStart = Date.now();
+    };
+    card.onmouseleave = function () {
+        let seconds = (Date.now() - hoverStart) / 1000;
+        collected.hoverSeconds[product.name] = (collected.hoverSeconds[product.name] || 0) + seconds;
+    };
+
+    col.appendChild(card);
+    productList.appendChild(col);
 }
+
+let aboutPage = document.getElementById("about");
+
+document.getElementById("aboutLink").onclick = function (event) {
+    event.preventDefault();
+    store.hidden = true;
+    aboutPage.hidden = false;
+};
+
+document.getElementById("backToStore").onclick = function () {
+    aboutPage.hidden = true;
+    store.hidden = false;
+};
