@@ -16,6 +16,10 @@ let rejectButton = document.getElementById("rejectCookies");
 
 popup.showModal(); // show the pop-up when page opens
 
+popup.addEventListener("cancel", function (event) {
+    event.preventDefault(); // stops Esc from closing the popup
+});
+
 acceptButton.onclick = function () {
     cookieChoice = "Accept all";
     secondsToDecide = (Date.now() - startTime) / 1000;

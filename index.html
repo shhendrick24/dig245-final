@@ -16,36 +16,71 @@
     <!-- visible content goes here -->
     <dialog id="cookies">
         <h3>We value your privacy</h3>
-        <p>We use cookies to improve your shopping experience.</p>
+        <p>We use strictly necessary cookies to provide the services you request and make our website function properly.
+        </p>
         <p>
             <button id="acceptCookies">Accept all</button>
             <button id="rejectCookies">Reject all</button>
         </p>
     </dialog>
 
-    <div id="store">
-        <h1>Datazon</h1>
-        <p>Everything you need, all in one place.</p>
-        <hr>
+    <div id="store" class="container">
+        <header class="site-header">
+            <span class="logo">Datazon</span>
+            <nav>
+                <a href="#" id="aboutLink">About</a>
+                <span class="cart-count">Cart <span id="cartCount">0</span></span>
+            </nav>
+        </header>
 
-        <h2>Shop</h2>
-        <div id="products"></div>
-        <hr>
+        <section class="row g-3 promos">
+            <div class="col-md-4">
+                <div class="promo promo-new">
+                    <h2>New Arrivals</h2>
+                    <p>Shop winter clothing</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="promo promo-tech">
+                    <h2>Shop Tech</h2>
+                    <p>Earbuds on sale</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="promo promo-gifts">
+                    <h2>Gifts under $30</h2>
+                </div>
+            </div>
+        </section>
 
-        <h2>Checkout</h2>
-        <p id="cart">Your cart is empty.</p>
-        <p>Full name<br><input id="name"></p>
-        <p>Email<br><input id="email"></p>
-        <p>Address<br><input id="address"></p>
-        <p><button id="placeOrder">Place order</button></p>
+        <section id="products" class="row g-3"></section>
+
+        <section class="checkout">
+            <h2>Cart</h2>
+            <p id="cart">Your cart is empty.</p>
+            <label for="name">Full name</label>
+            <input id="name" autocomplete="name">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email">
+            <label for="address">Address</label>
+            <input id="address" autocomplete="street-address">
+            <button id="placeOrder" type="button">Place order</button>
+        </section>
     </div>
 
     <div id="stopScreen" hidden>
         <h1>STOP.</h1>
     </div>
 
-    <div id="dataScreen" hidden>
+    <div id="dataScreen" class="container" hidden>
         <h1>Here's what we collected.</h1>
+        <div id="dataList"></div>
+    </div>
+
+    <div id="about" class="container" hidden>
+        <h1>About Datazon</h1>
+        <p>Statement</p>
+        <button id="backToStore" type="button">Back to store</button>
     </div>
 
     <!-- load javascript after the page elements render -->
