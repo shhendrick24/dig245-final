@@ -8,6 +8,7 @@
     <title>Datazon</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
@@ -29,7 +30,9 @@
             <span class="logo">Datazon</span>
             <nav>
                 <a href="#" id="aboutLink">About</a>
-                <span class="cart-count">Cart <span id="cartCount">0</span></span>
+                <button class="cart-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+                    <i class="bi bi-cart3" aria-hidden="true"></i> Cart <span id="cartCount">0</span>
+                </button>
             </nav>
         </header>
 
@@ -55,72 +58,118 @@
 
         <section id="products" class="row g-3"></section>
 
-        <section class="checkout">
-            <h2>Cart</h2>
-            <p id="cart">Your cart is empty.</p>
-            <label for="name">Full name</label>
-            <input id="name" autocomplete="name">
-            <label for="email">Email</label>
-            <input id="email" type="email" autocomplete="email">
-            <label for="address">Address</label>
-            <input id="address" autocomplete="street-address">
-            <button id="placeOrder" type="button">Place order</button>
-        </section>
+        <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-04] -->
+        <!-- Intent: Checkout as a Bootstrap slide-out drawer, with a fake urgency message -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+            <div class="offcanvas-header">
+                <h2 class="offcanvas-title" id="cartDrawerTitle">Your cart</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body checkout">
+                <p id="cart">Your cart is empty.</p>
+                <p class="urgency">Only 2 left at this price!</p>
+                <label for="name">Full name</label>
+                <input id="name" autocomplete="name">
+                <label for="email">Email</label>
+                <input id="email" type="email" autocomplete="email">
+                <label for="address">Address</label>
+                <input id="address" autocomplete="street-address">
+                <button id="placeOrder" type="button">Place order</button>
+            </div>
+        </div>
     </div>
 
     <div id="stopScreen" hidden>
         <h1>STOP.</h1>
     </div>
 
-    <div id="dataScreen" class="container" hidden>
-        <h1 id="dataHeadline">Here's what we collected.</h1>
+    <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-03] -->
+    <!-- Intent: Data reveal as a receipt; written using Webkay as inspo -->
+    <div id="dataScreen" hidden>
+        <div class="receipt">
+            <h1 class="receipt-title">DATAZON</h1>
+            <p class="receipt-center">Thank you for your order<span id="receiptName"></span>!</p>
+            <p class="receipt-center" id="receiptDate"></p>
 
-        <div class="data-item" hidden>
-            <p class="data-label">Where you are</p>
-            <p class="data-value" id="timeValue"></p>
-            <p class="data-how">How: your browser tells every site your time zone.</p>
-            <p class="data-stop">Stop it: Tor Browser hides your time zone.</p>
+            <h2>Items purchased</h2>
+            <div id="receiptProducts"></div>
+            <div class="receipt-line receipt-total">
+                <span>You paid</span><span id="receiptPaid">$0</span>
+            </div>
+
+            <h2>Items collected</h2>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>Your location</span><span>FREE</span></div>
+                <p class="receipt-value" id="timeValue">—</p>
+                <p class="receipt-how">Your browser tells every site your time zone.</p>
+            </div>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>Your cookie choice</span><span>FREE</span></div>
+                <p class="receipt-value" id="cookieValue">—</p>
+                <p class="receipt-how">We timed how long you took to decide.</p>
+            </div>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>What caught your eye</span><span>FREE</span></div>
+                <p class="receipt-value" id="hoverValue">—</p>
+                <p class="receipt-how">We measured how long your mouse rested on each product.</p>
+            </div>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>Your name</span><span>FREE</span></div>
+                <p class="receipt-value" id="nameValue">—</p>
+                <p class="receipt-how">Saved from checkout.</p>
+            </div>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>Your email</span><span>FREE</span></div>
+                <p class="receipt-value" id="emailValue">—</p>
+                <p class="receipt-how">Saved from checkout.</p>
+            </div>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>Your address</span><span>FREE</span></div>
+                <p class="receipt-value" id="addressValue">—</p>
+                <p class="receipt-how">Saved from checkout.</p>
+            </div>
+
+            <div class="receipt-line receipt-total">
+                <span>We paid you</span><span>$0.00</span>
+            </div>
+
+            <h2>Return policy</h2>
+            <p class="receipt-small">Data cannot be returned. Next time: use a private window, know what "Accept" really
+                means, and don't type into a form until you trust the site.</p>
+
+            <p class="receipt-center barcode">||| || ||| | |||| || |||</p>
         </div>
-
-        <div class="data-item" hidden>
-            <p class="data-label">Your cookie choice</p>
-            <p class="data-value" id="cookieValue"></p>
-            <p class="data-how">How: we timed how long you took to decide.</p>
-            <p class="data-stop">Stop it: rejecting limits what's saved and shared, not what we see while you're here.
-            </p>
-        </div>
-
-        <div class="data-item" hidden>
-            <p class="data-label">What caught your eye</p>
-            <p class="data-value" id="hoverValue"></p>
-            <p class="data-how">How: we measured how long your mouse rested on each product.</p>
-            <p class="data-stop">Stop it: only turning off JavaScript, which breaks most sites.</p>
-        </div>
-
-        <div class="data-item" hidden>
-            <p class="data-label">Your cart</p>
-            <p class="data-value" id="cartValue"></p>
-            <p class="data-how">How: every "Add to cart" click is recorded, even if you never buy.</p>
-            <p class="data-stop">Stop it: a private window keeps us from linking this to you later.</p>
-        </div>
-
-        <div class="data-item" hidden>
-            <p class="data-label">Who you are</p>
-            <p class="data-value" id="nameValue"></p>
-            <p class="data-how">How: we saved what you typed at checkout.</p>
-            <p class="data-stop">Stop it: some sites save what you type before you press submit. Don't type until you
-                trust them.</p>
-        </div>
-
-        <button id="nextData" type="button">Show me more</button>
     </div>
+
 
     <div id="about" class="container" hidden>
         <h1>About Datazon</h1>
-        <p>Statement</p>
+        <p class="about-intro">Datazon isn't a real store.</p>
+
+        <h2>Why I made this</h2>
+        <p>2–3 sentences.</p>
+
+        <h2>How it works</h2>
+        <p>2–3 sentences.</p>
+
+        <h2>What you can do</h2>
+        <p></p>
+
+        <h2>Credits</h2>
+        <p>Made by Shannon Hendrick for DIG 245. Some code written with help from AI (GitHub Copilot and Claude), marked
+            in
+            the source code.</p>
+
         <button id="backToStore" type="button">Back to store</button>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- load javascript after the page elements render -->
     <script src="assets/js/main.js"></script>
 </body>

@@ -7,6 +7,10 @@
 // This script handles the cookie consent modal and builds a simple product list with add-to-cart buttons.
 
 // Cookies
+let collected = {
+    hoverSeconds: {},
+    cart: []
+};
 let startTime = Date.now();
 let cookieChoice = "nothing";
 let secondsToDecide = 0;
@@ -50,7 +54,11 @@ function showDataScreen() {
 // when they click Place order
 placeOrderButton.onclick = function (event) {
     event.stopPropagation();
-
+    // close the cart drawer before showing STOP
+    let drawer = bootstrap.Offcanvas.getInstance(document.getElementById("cartDrawer"));
+    if (drawer) {
+        drawer.hide();
+    }
     store.hidden = true;
     stopScreen.hidden = false;
 
@@ -67,6 +75,7 @@ document.onclick = function () {
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-01]
 // Intent: Render products as cards, with hover tracking and a cart count + total
+let cart = collected.cart;
 let products = [
     { name: "Wireless earbuds", price: 49, label: "For you", image: "assets/img/..." },
     { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/..." },
