@@ -78,10 +78,10 @@ document.onclick = function () {
 // Intent: Render products as cards, with hover tracking and a cart count + total
 let cart = collected.cart;
 let products = [
-    { name: "Wireless earbuds", price: 49, label: "For you", image: "assets/img/..." },
-    { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/..." },
-    { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/..." },
-    { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/..." }
+    { name: "Wireless earbuds", price: 49, label: "For you", image: "assets/img/earbuds.jpg" },
+    { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/charger.jpg" },
+    { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/coffee.jpg" },
+    { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/yoga-mat.jpg" }
 ];
 
 let productList = document.getElementById("products");
@@ -100,6 +100,14 @@ function updateCart() {
         cartText.textContent = "Your cart is empty.";
     } else {
         cartText.textContent = names.join(", ") + " — Total: $" + total;
+        let urgency = document.getElementById("urgency");
+        if (cart.length === 0) {
+            urgency.hidden = true;
+        } else {
+            let lastItem = cart[cart.length - 1];
+            urgency.textContent = "Hurry! " + lastItem.name + ": only 2 left at this price.";
+            urgency.hidden = false;
+        }
     }
 }
 
@@ -196,16 +204,27 @@ function fillReceipt() {
     document.getElementById("timeValue").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
     document.getElementById("cookieValue").textContent = cookieChoice + " after " + secondsToDecide.toFixed(1) + " seconds";
 
-    // the product they hovered on longest
-    let topProduct = "Nothing. You kept your mouse still.";
-    let topSeconds = 0;
-    for (let product in collected.hoverSeconds) {
-        if (collected.hoverSeconds[product] > topSeconds) {
-            topSeconds = collected.hoverSeconds[product];
-            topProduct = product + " (" + topSeconds.toFixed(1) + " seconds)";
-        }
+    // [AI-Assisted: Claude Opus 5.5 | 2026-12-06]
+    // Intent: List every product they hovered over, longest first
+    let hoverBox = document.getElementById("hoverValue");
+    hoverBox.innerHTML = "";
+
+    let hovered = Object.keys(collected.hoverSeconds); // the product names
+    hovered.sort(function (a, b) {
+        return collected.hoverSeconds[b] - collected.hoverSeconds[a]; // biggest time first
+    });
+
+    if (hovered.length === 0) {
+        hoverBox.textContent = "Nothing. You kept your mouse still.";
     }
-    document.getElementById("hoverValue").textContent = topProduct;
+
+    for (let i = 0; i < hovered.length; i++) {
+        let name = hovered[i];
+        let line = document.createElement("div");
+        line.className = "receipt-line";
+        line.innerHTML = "<span>" + name + "</span><span>" + collected.hoverSeconds[name].toFixed(1) + "s</span>";
+        hoverBox.appendChild(line);
+    }
 
     document.getElementById("nameValue").textContent = name || "You left this blank";
     document.getElementById("emailValue").textContent = email || "You left this blank";

@@ -42,11 +42,24 @@ body {
 }
 
 /* ---------- promo cards ---------- */
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-06] */
+/* Intent: Taller promo cards with a product photo at the bottom */
 .promo {
     border-radius: var(--radius);
     padding: 1.25rem;
-    min-height: 240px;
+    min-height: 340px;
     color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.promo img {
+    margin-top: auto;    
+    align-self: center;
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
 .promo h2 {
@@ -267,9 +280,15 @@ button:hover {
 }
 
 .barcode {
-    font-size: 2rem;
-    letter-spacing: 2px;
+    height: 50px;
     margin-top: 1.5rem;
+    background: repeating-linear-gradient(
+        to right,
+        #000 0 2px,   transparent 2px 5px,
+        #000 5px 6px, transparent 6px 9px,
+        #000 9px 12px, transparent 12px 14px,
+        #000 14px 15px, transparent 15px 19px
+    );
 }
 
 /* Check out cart */
@@ -321,7 +340,8 @@ button:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: min(85vw, 600px);   /* wider: up to 600px, or 85% of a phone screen */
+    width: min(85vw, 600px);
+    /* wider: up to 600px, or 85% of a phone screen */
     aspect-ratio: 1;
     background: #c4161c;
     color: #fff;
@@ -333,4 +353,35 @@ button:hover {
 .stop-hint {
     color: #777;
     font-size: 0.9rem;
+}
+
+#cookies {
+    border: none;
+    border-radius: var(--radius);
+    padding: 2rem;
+    max-width: 420px;
+    text-align: center;
+}
+
+#cookies::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#acceptCookies {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: var(--pink);
+}
+
+#rejectCookies {
+    display: block;
+    margin: 0.75rem auto 0;
+    padding: 0;
+    background: none;
+    color: #aaa;
+    font-size: 0.8rem;
+    text-decoration: underline;
 }

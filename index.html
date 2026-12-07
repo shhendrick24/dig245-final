@@ -41,17 +41,20 @@
                 <div class="promo promo-new">
                     <h2>New Arrivals</h2>
                     <p>Shop winter clothing</p>
+                    <img src="assets/img/sweater.jpg" alt="Wool sweater">
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="promo promo-tech">
                     <h2>Shop Tech</h2>
-                    <p>Earbuds on sale</p>
+                    <p>Tablet on sale</p>
+                    <img src="assets/img/tablet.jpg" alt="Tablet">
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="promo promo-gifts">
                     <h2>Gifts under $30</h2>
+                    <img src="assets/img/uno.jpg" alt="Uno card game">
                 </div>
             </div>
         </section>
@@ -67,7 +70,7 @@
             </div>
             <div class="offcanvas-body checkout">
                 <p id="cart">Your cart is empty.</p>
-                <p class="urgency">Only 2 left at this price!</p>
+                <p class="urgency" id="urgency" hidden>Only 2 left at this price!</p>
                 <label for="name">Full name</label>
                 <input id="name" autocomplete="name">
                 <label for="email">Email</label>
@@ -148,7 +151,7 @@
             <p class="receipt-small">Data cannot be returned. Next time: use a private window, know what "Accept" really
                 means, and don't type into a form until you trust the site.</p>
 
-            <p class="receipt-center barcode">||| || ||| | |||| || |||</p>
+            <div class="barcode" aria-hidden="true"></div>
         </div>
     </div>
 
@@ -168,8 +171,8 @@
 
         <h2>Credits</h2>
         <p>Made by Shannon Hendrick for DIG 245. Some code written with help from AI (GitHub Copilot and Claude), marked
-            in
-            the source code.</p>
+            in the source code. Photos are from Unsplash [Nidheesh Kavalan], [Homemade Media], [Ronan Furuta], [Juan Miguel Agudo],
+        [Yuliia Pakhomova], [DSXST], [Andrey Matveev]</p>
 
         <button id="backToStore" type="button">Back to store</button>
     </div>
