@@ -48,6 +48,7 @@ let timer;
 function showDataScreen() {
     clearTimeout(timer);
     stopScreen.hidden = true;
+    fillReceipt();
     dataScreen.hidden = false;
 }
 
@@ -138,15 +139,75 @@ for (let i = 0; i < products.length; i++) {
     productList.appendChild(col);
 }
 
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-06]
+// Intent: Open About from the store or the receipt, and go back to whichever page they came from
 let aboutPage = document.getElementById("about");
+let pageBeforeAbout = store;
 
-document.getElementById("aboutLink").onclick = function (event) {
+function showAbout(event) {
     event.preventDefault();
+    if (store.hidden == false) {
+        pageBeforeAbout = store;
+    } else {
+        pageBeforeAbout = dataScreen;
+    }
     store.hidden = true;
+    dataScreen.hidden = true;
     aboutPage.hidden = false;
-};
+}
+
+document.getElementById("aboutLink").onclick = showAbout;
+document.getElementById("aboutLinkData").onclick = showAbout;
 
 document.getElementById("backToStore").onclick = function () {
     aboutPage.hidden = true;
-    store.hidden = false;
+    pageBeforeAbout.hidden = false;
 };
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-06]
+// Intent: Fill the receipt with the user's cart and the data collected during their visit
+function fillReceipt() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let address = document.getElementById("address").value;
+
+    // top of the receipt
+    if (name !== "") {
+        document.getElementById("receiptName").textContent = ", " + name;
+    }
+    document.getElementById("receiptDate").textContent = new Date().toLocaleString();
+
+    // items purchased
+    let productsBox = document.getElementById("receiptProducts");
+    let total = 0;
+    if (cart.length === 0) {
+        productsBox.textContent = "Nothing. We collected anyway.";
+    }
+    for (let i = 0; i < cart.length; i++) {
+        let line = document.createElement("div");
+        line.className = "receipt-line";
+        line.innerHTML = "<span>" + cart[i].name + "</span><span>$" + cart[i].price + "</span>";
+        productsBox.appendChild(line);
+        total += cart[i].price;
+    }
+    document.getElementById("receiptPaid").textContent = "$" + total;
+
+    // items collected
+    document.getElementById("timeValue").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    document.getElementById("cookieValue").textContent = cookieChoice + " after " + secondsToDecide.toFixed(1) + " seconds";
+
+    // the product they hovered on longest
+    let topProduct = "Nothing. You kept your mouse still.";
+    let topSeconds = 0;
+    for (let product in collected.hoverSeconds) {
+        if (collected.hoverSeconds[product] > topSeconds) {
+            topSeconds = collected.hoverSeconds[product];
+            topProduct = product + " (" + topSeconds.toFixed(1) + " seconds)";
+        }
+    }
+    document.getElementById("hoverValue").textContent = topProduct;
+
+    document.getElementById("nameValue").textContent = name || "You left this blank";
+    document.getElementById("emailValue").textContent = email || "You left this blank";
+    document.getElementById("addressValue").textContent = address || "You left this blank";
+}

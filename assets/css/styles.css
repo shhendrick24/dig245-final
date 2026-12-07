@@ -153,7 +153,6 @@ button:hover {
     opacity: 0.85;
 }
 
-/* the button you WANT them to click: big and bright */
 #placeOrder {
     display: block;
     width: 100%;
@@ -186,6 +185,18 @@ button:hover {
 
 .about-intro {
     font-size: 1.2rem;
+}
+
+.data-nav {
+    max-width: 380px;
+    margin: 0 auto 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.data-nav a {
+    color: var(--ink);
 }
 
 /* [AI-Assisted: Claude Opus 5.5 | 2026-12-03] */
@@ -287,4 +298,39 @@ button:hover {
     background: var(--pink);
     color: #fff;
     font-size: 0.8rem;
+}
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-06] */
+/* Intent: Plain red octagon stop sign on a white background */
+#stopScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: #fff;
+}
+
+#stopScreen[hidden] {
+    display: none;
+}
+
+.stop-sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(85vw, 600px);   /* wider: up to 600px, or 85% of a phone screen */
+    aspect-ratio: 1;
+    background: #c4161c;
+    color: #fff;
+    font-family: Impact, "Arial Narrow Bold", sans-serif;
+    font-size: min(22vw, 160px);
+    clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+}
+
+.stop-hint {
+    color: #777;
+    font-size: 0.9rem;
 }

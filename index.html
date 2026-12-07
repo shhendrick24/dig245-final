@@ -80,12 +80,17 @@
     </div>
 
     <div id="stopScreen" hidden>
-        <h1>STOP.</h1>
+        <div class="stop-sign"><span>STOP</span></div>
+        <p class="stop-hint">Click anywhere to see your receipt</p>
     </div>
 
     <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-03] -->
     <!-- Intent: Data reveal as a receipt; written using Webkay as inspo -->
     <div id="dataScreen" hidden>
+        <nav class="data-nav">
+            <a href="index.html">Home</a>
+            <a href="#" id="aboutLinkData">About</a>
+        </nav>
         <div class="receipt">
             <h1 class="receipt-title">DATAZON</h1>
             <p class="receipt-center">Thank you for your order<span id="receiptName"></span>!</p>
