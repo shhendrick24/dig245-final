@@ -385,3 +385,27 @@ button:hover {
     font-size: 0.8rem;
     text-decoration: underline;
 }
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-14] */
+/* Intent: Red "Only N left" tag over the photo, red viewer count under the price */
+.product-photo {
+    position: relative;   /* lets the badge sit on top of the photo */
+}
+
+.badge-stock {
+    position: absolute;
+    top: 1rem;
+    left: 0.5rem;
+    background: #c4161c;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+}
+
+.badge-viewers {
+    font-size: 0.8rem;
+    color: #c4161c;
+    margin-bottom: 0.75rem;
+}

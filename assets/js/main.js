@@ -28,12 +28,14 @@ acceptButton.onclick = function () {
     cookieChoice = "Accept all";
     secondsToDecide = (Date.now() - startTime) / 1000;
     popup.close();
+    startShopTimer();
 }
 
 rejectButton.onclick = function () {
     cookieChoice = "Reject all";
     secondsToDecide = (Date.now() - startTime) / 1000;
     popup.close();
+    startShopTimer();
 };
 
 // [AI-Assisted: Claude Opus | 2026-11-10] this whole chunk that creates the stop page was made in collaboration with AI
@@ -55,6 +57,7 @@ function showDataScreen() {
 // when they click Place order
 placeOrderButton.onclick = function (event) {
     event.stopPropagation();
+    clearTimeout(shopTimer);
     // close the cart drawer before showing STOP
     let drawer = bootstrap.Offcanvas.getInstance(document.getElementById("cartDrawer"));
     if (drawer) {
@@ -65,6 +68,29 @@ placeOrderButton.onclick = function (event) {
 
     timer = setTimeout(showDataScreen, 20000);
 };
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+// Intent: Hidden shopping timer. After 40 seconds the store cuts the user off and shows STOP.
+let SHOP_SECONDS = 40;
+let shopTimer;
+let cutOff = false; // becomes true only if the timer ended their visit
+
+function startShopTimer() {
+    shopTimer = setTimeout(function () {
+        cutOff = true;
+
+        // same steps as Place order
+        let drawer = bootstrap.Offcanvas.getInstance(document.getElementById("cartDrawer"));
+        if (drawer) {
+            drawer.hide();
+        }
+        store.hidden = true;
+        document.getElementById("about").hidden = true; // in case time runs out while they're on About
+        stopScreen.hidden = false;
+
+        timer = setTimeout(showDataScreen, 20000);
+    }, SHOP_SECONDS * 1000);
+}
 
 // when they click anywhere on the page
 document.onclick = function () {
@@ -83,6 +109,22 @@ let products = [
     { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/coffee.jpg" },
     { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/yoga-mat.jpg" }
 ];
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+// Intent: Fake urgency. Give every product a random "stock left" and "people viewing" number.
+function randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+for (let i = 0; i < products.length; i++) {
+    products[i].stockLeft = randomNumber(1, 4);   // "Only 1–4 left!"
+    products[i].viewers = randomNumber(6, 30);    // "6–30 people viewing"
+    if (Math.random() < 0.5) {
+        products[i].badge = "stock";
+    } else {
+        products[i].badge = "viewers";
+    }
+}
 
 let productList = document.getElementById("products");
 let cartText = document.getElementById("cart");
@@ -105,7 +147,11 @@ function updateCart() {
             urgency.hidden = true;
         } else {
             let lastItem = cart[cart.length - 1];
-            urgency.textContent = "Hurry! " + lastItem.name + ": only 2 left at this price.";
+            if (lastItem.badge === "stock") {
+                urgency.textContent = "Hurry! " + lastItem.name + ": only " + lastItem.stockLeft + " left at this price.";
+            } else {
+                urgency.textContent = "Hurry! " + lastItem.viewers + " people are looking at " + lastItem.name + " right now.";
+            }
             urgency.hidden = false;
         }
     }
@@ -118,10 +164,25 @@ for (let i = 0; i < products.length; i++) {
 
     let card = document.createElement("div");
     card.className = "product-card";
+    // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+    // Intent: Show one fake badge per product, either low stock or people viewing
+    let badgeHTML = "";
+    if (product.badge === "stock") {
+        badgeHTML = `<span class="badge-stock">Only ${product.stockLeft} left!</span>`;
+    }
+    let viewersHTML = "";
+    if (product.badge === "viewers") {
+        viewersHTML = `<p class="badge-viewers"><i class="bi bi-eye" aria-hidden="true"></i> <span class="viewer-number" data-index="${i}">${product.viewers}</span> people viewing</p>`;
+    }
+
     card.innerHTML = `
         <h3>${product.label}</h3>
-        <img src="${product.image}" alt="${product.name}">
+        <div class="product-photo">
+            <img src="${product.image}" alt="${product.name}">
+            ${badgeHTML}
+        </div>
         <p>${product.name} – $${product.price}</p>
+        ${viewersHTML}
     `;
 
     let button = document.createElement("button");
@@ -146,6 +207,17 @@ for (let i = 0; i < products.length; i++) {
     col.appendChild(card);
     productList.appendChild(col);
 }
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+// Intent: Every 3 seconds, nudge the viewer counts up or down so they feel live
+setInterval(function () {
+    let numbers = document.querySelectorAll(".viewer-number");
+    for (let i = 0; i < numbers.length; i++) {
+        let product = products[numbers[i].dataset.index]; // which product this number belongs to
+        product.viewers = Math.max(3, product.viewers + randomNumber(-2, 3));
+        numbers[i].textContent = product.viewers;
+    }
+}, 3000);
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-06]
 // Intent: Open About from the store or the receipt, and go back to whichever page they came from
