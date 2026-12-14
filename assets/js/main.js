@@ -104,10 +104,20 @@ document.onclick = function () {
 // Intent: Render products as cards, with hover tracking and a cart count + total
 let cart = collected.cart;
 let products = [
-    { name: "Wireless earbuds", price: 49, label: "For you", image: "assets/img/earbuds.jpg" },
-    { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/charger.jpg" },
-    { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/coffee.jpg" },
-    { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/yoga-mat.jpg" }
+    { name: "Wireless earbuds", price: 49, label: "For you", image: "assets/img/earbuds.jpg", categories: ["tech"] },
+    { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/charger.jpg", categories: ["tech", "gifts"] },
+    { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/coffee.jpg", categories: ["new"] },
+    { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/yoga-mat.jpg", categories: ["new"] },
+    { name: "Wool sweater", price: 45, label: "New arrival", image: "assets/img/sweater.jpg", categories: ["new"] },
+    { name: "Tablet", price: 199, label: "On sale", image: "assets/img/tablet.jpg", categories: ["tech"] },
+    { name: "Uno card game", price: 8, label: "Gifts under $30", image: "assets/img/uno.jpg", categories: ["gifts"] },
+
+    // PLACEHOLDERS: swap in a real name, price and image (e.g. "assets/img/lamp.jpg") when you have photos
+    { name: "Desk lamp", price: 35, label: "New arrival", image: "", categories: ["new"] },
+    { name: "Smart watch", price: 129, label: "Trending", image: "", categories: ["tech"] },
+    { name: "Scented candle", price: 18, label: "Gifts under $30", image: "", categories: ["gifts"] },
+    { name: "Water bottle", price: 22, label: "Popular", image: "", categories: ["gifts"] },
+    { name: "Backpack", price: 55, label: "Recommended", image: "", categories: [] }
 ];
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
@@ -157,15 +167,16 @@ function updateCart() {
     }
 }
 
-for (let i = 0; i < products.length; i++) {
-    let product = products[i];
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-01, made into a function 2026-12-14]
+// Intent: Build one product card (badge, add-to-cart, hover tracking) so the home and category pages can share it
+function makeProductCard(product, i) {
     let col = document.createElement("div");
     col.className = "col-6 col-md-3";
 
     let card = document.createElement("div");
     card.className = "product-card";
-    // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
-    // Intent: Show one fake badge per product, either low stock or people viewing
+
     let badgeHTML = "";
     if (product.badge === "stock") {
         badgeHTML = `<span class="badge-stock">Only ${product.stockLeft} left!</span>`;
@@ -183,7 +194,7 @@ for (let i = 0; i < products.length; i++) {
         </div>
         <p>${product.name} – $${product.price}</p>
         ${viewersHTML}
-    `;
+        `;
 
     let button = document.createElement("button");
     button.type = "button";
@@ -193,7 +204,6 @@ for (let i = 0; i < products.length; i++) {
         updateCart();
     };
     card.appendChild(button);
-
 
     let hoverStart = 0;
     card.onmouseenter = function () {
@@ -205,7 +215,12 @@ for (let i = 0; i < products.length; i++) {
     };
 
     col.appendChild(card);
-    productList.appendChild(col);
+    return col; // hand the finished card back to whoever asked for it
+}
+
+// home page: every product
+for (let i = 0; i < products.length; i++) {
+    productList.appendChild(makeProductCard(products[i], i));
 }
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
@@ -218,6 +233,55 @@ setInterval(function () {
         numbers[i].textContent = product.viewers;
     }
 }, 3000);
+
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+// Intent: Clicking a promo card opens a page with just that category's products
+let categories = {
+    new: { title: "New Arrivals", text: "Shop winter clothing", color: "promo-new" },
+    tech: { title: "Shop Tech", text: "Tablet on sale", color: "promo-tech" },
+    gifts: { title: "Gifts under $30", text: "Something for everyone on your list", color: "promo-gifts" }
+};
+
+let homeView = document.getElementById("homeView");
+let categoryPage = document.getElementById("categoryPage");
+let categoryProducts = document.getElementById("categoryProducts");
+let pagesVisited = []; // every category page they open, for the receipt
+
+function openCategory(key) {
+    let info = categories[key];
+
+    // banner at the top uses the same color as the card they clicked
+    document.getElementById("categoryBanner").className = "promo category-banner " + info.color;
+    document.getElementById("categoryTitle").textContent = info.title;
+    document.getElementById("categoryText").textContent = info.text;
+
+    // fill the page with only the products in this category
+    categoryProducts.innerHTML = "";
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].categories.includes(key)) {
+            categoryProducts.appendChild(makeProductCard(products[i], i));
+        }
+    }
+
+    homeView.hidden = true;
+    categoryPage.hidden = false;
+    window.scrollTo(0, 0);
+    pagesVisited.push(info.title);
+}
+
+// make each promo card clickable
+let promoCards = document.querySelectorAll(".promo[data-category]");
+for (let i = 0; i < promoCards.length; i++) {
+    promoCards[i].onclick = function () {
+        openCategory(promoCards[i].dataset.category);
+    };
+}
+
+document.getElementById("backToShop").onclick = function () {
+    categoryPage.hidden = true;
+    homeView.hidden = false;
+};
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-06]
 // Intent: Open About from the store or the receipt, and go back to whichever page they came from
@@ -275,6 +339,12 @@ function fillReceipt() {
     // items collected
     document.getElementById("timeValue").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
     document.getElementById("cookieValue").textContent = cookieChoice + " after " + secondsToDecide.toFixed(1) + " seconds";
+
+    if (pagesVisited.length === 0) {
+        document.getElementById("pagesValue").textContent = "You stayed on the home page.";
+    } else {
+        document.getElementById("pagesValue").textContent = pagesVisited.join(" → ");
+    }
 
     // [AI-Assisted: Claude Opus 5.5 | 2026-12-06]
     // Intent: List every product they hovered over, longest first

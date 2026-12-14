@@ -409,3 +409,41 @@ button:hover {
     color: #c4161c;
     margin-bottom: 0.75rem;
 }
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-14] */
+/* Intent: Promo cards lift on hover; category page banner and back link */
+.promo[data-category] {
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.promo[data-category]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-banner {
+    min-height: auto;
+    margin-bottom: 1.5rem;
+}
+
+.back-link {
+    background: none;
+    color: var(--ink);
+    padding: 0;
+    margin-bottom: 1rem;
+    text-decoration: underline;
+}
+
+.photo-placeholder {
+    height: 140px;
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    border: 1px dashed #bbb;
+    border-radius: 8px;
+    color: #888;
+    font-size: 0.85rem;
+}

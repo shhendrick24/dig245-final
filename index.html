@@ -36,28 +36,43 @@
             </nav>
         </header>
 
-        <section class="row g-3 promos">
-            <div class="col-md-4">
-                <div class="promo promo-new">
-                    <h2>New Arrivals</h2>
-                    <p>Shop winter clothing</p>
-                    <img src="assets/img/sweater.jpg" alt="Wool sweater">
+                <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-14] -->
+        <!-- Intent: Home view (promos + all products) and a category page that replaces it when a promo is clicked -->
+        <div id="homeView">
+            <section class="row g-3 promos">
+                <div class="col-md-4">
+                    <div class="promo promo-new" data-category="new">
+                        <h2>New Arrivals</h2>
+                        <p>Shop winter clothing</p>
+                        <img src="assets/img/sweater.jpg" alt="Wool sweater">
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="promo promo-tech">
-                    <h2>Shop Tech</h2>
-                    <p>Tablet on sale</p>
-                    <img src="assets/img/tablet.jpg" alt="Tablet">
+                <div class="col-md-4">
+                    <div class="promo promo-tech" data-category="tech">
+                        <h2>Shop Tech</h2>
+                        <p>Tablet on sale</p>
+                        <img src="assets/img/tablet.jpg" alt="Tablet">
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="promo promo-gifts">
-                    <h2>Gifts under $30</h2>
-                    <img src="assets/img/uno.jpg" alt="Uno card game">
+                <div class="col-md-4">
+                    <div class="promo promo-gifts" data-category="gifts">
+                        <h2>Gifts under $30</h2>
+                        <img src="assets/img/uno.jpg" alt="Uno card game">
+                    </div>
                 </div>
+            </section>
+
+            <section id="products" class="row g-3"></section>
+        </div>
+
+        <div id="categoryPage" hidden>
+            <button id="backToShop" class="back-link" type="button">← Back to all products</button>
+            <div id="categoryBanner" class="promo category-banner">
+                <h2 id="categoryTitle"></h2>
+                <p id="categoryText"></p>
             </div>
-        </section>
+            <section id="categoryProducts" class="row g-3"></section>
+        </div>
 
         <section id="products" class="row g-3"></section>
 
@@ -123,6 +138,12 @@
                 <div class="receipt-line"><span>What caught your eye</span><span>FREE</span></div>
                 <p class="receipt-value" id="hoverValue">—</p>
                 <p class="receipt-how">We measured how long your mouse rested on each product.</p>
+            </div>
+
+            <div class="receipt-item">
+                <div class="receipt-line"><span>Where you went</span><span>FREE</span></div>
+                <p class="receipt-value" id="pagesValue">—</p>
+                <p class="receipt-how">We logged every page you opened, in order.</p>
             </div>
 
             <div class="receipt-item">
