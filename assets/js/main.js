@@ -1,7 +1,3 @@
-/* javascript */
-
-// Comments are AI created code is a mix of AI and myself.
-
 // [AI-Assisted: Copilot SDK in VS Code | 2026-11-09]
 // Intent: Track the user's cookie choice and timing while the popup is open.
 // This script handles the cookie consent modal and builds a simple product list with add-to-cart buttons.
@@ -112,12 +108,11 @@ let products = [
     { name: "Tablet", price: 199, label: "Price just dropped", image: "assets/img/tablet.jpg", categories: ["tech"] },
     { name: "Uno card game", price: 8, label: "Others also bought", image: "assets/img/uno.jpg", categories: ["gifts"] },
 
-    // PLACEHOLDERS: swap in a real name, price and image (e.g. "assets/img/lamp.jpg") when you have photos
-    { name: "Desk lamp", price: 35, label: "Just landed", image: "", categories: ["new"] },
-    { name: "Smart watch", price: 129, label: "Trending near you", image: "", categories: ["tech"] },
-    { name: "Scented candle", price: 18, label: "Based on your history", image: "", categories: ["gifts"] },
-    { name: "Water bottle", price: 22, label: "Frequently bought together", image: "", categories: ["gifts"] },
-    { name: "Backpack", price: 55, label: "Back in stock", image: "", categories: [] }
+    { name: "Desk lamp", price: 35, label: "Just landed", image: "assets/img/desk-lamp.jpg", categories: ["new"] },
+    { name: "Smart watch", price: 129, label: "Trending near you", image: "assets/img/smart-watch.jpg", categories: ["tech"] },
+    { name: "Scented candle", price: 18, label: "Based on your history", image: "assets/img/candle.jpg", categories: ["gifts"] },
+    { name: "Water bottle", price: 22, label: "Frequently bought together", image: "assets/img/water-bottle.jpg", categories: ["gifts"] },
+    { name: "Backpack", price: 55, label: "Back in stock", image: "assets/img/backpack.jpg", categories: [] }
 ];
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
@@ -129,10 +124,15 @@ function randomNumber(min, max) {
 for (let i = 0; i < products.length; i++) {
     products[i].stockLeft = randomNumber(1, 4);   // "Only 1–4 left!"
     products[i].viewers = randomNumber(6, 30);    // "6–30 people viewing"
-    if (Math.random() < 0.5) {
+    // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+    // Intent: Randomly give each product one badge or none: about 1/3 stock, 1/3 viewers, 1/3 nothing
+    let roll = Math.random(); // a random decimal from 0 to 1
+    if (roll < 0.33) {
         products[i].badge = "stock";
-    } else {
+    } else if (roll < 0.66) {
         products[i].badge = "viewers";
+    } else {
+        products[i].badge = "none";
     }
 }
 
@@ -239,8 +239,10 @@ function updateCart() {
         let lastItem = cart[cart.length - 1].product;
         if (lastItem.badge === "stock") {
             urgency.textContent = "Hurry! " + lastItem.name + ": only " + lastItem.stockLeft + " left at this price.";
-        } else {
+        } else if (lastItem.badge === "viewers") {
             urgency.textContent = "Hurry! " + lastItem.viewers + " people are looking at " + lastItem.name + " right now.";
+        } else {
+            urgency.textContent = "Popular item! Complete your order before it's gone."; // for products with no badge
         }
         urgency.hidden = false;
     }
@@ -265,6 +267,7 @@ function makeProductCard(product, i) {
         viewersHTML = `<p class="badge-viewers"><i class="bi bi-eye" aria-hidden="true"></i> <span class="viewer-number" data-index="${i}">${product.viewers}</span> people viewing</p>`;
     }
 
+
     card.innerHTML = `
         <h3>${product.label}</h3>
         <div class="product-photo">
@@ -280,6 +283,7 @@ function makeProductCard(product, i) {
     button.textContent = "Add to cart";
     button.onclick = function () {
         addToCart(product);
+        showAddedFeedback(button, product);
     };
     card.appendChild(button);
 
@@ -449,4 +453,46 @@ function fillReceipt() {
     document.getElementById("nameValue").textContent = name || "You left this blank";
     document.getElementById("emailValue").textContent = email || "You left this blank";
     document.getElementById("addressValue").textContent = address || "You left this blank";
+}
+
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+// Intent: Show that "Add to cart" worked: button turns green, cart count bounces, and a pop-up appears
+let toast = null;
+let toastTimer;
+
+function showAddedFeedback(button, product) {
+    // 1. the button turns green and says "Added ✓" for a moment
+    button.textContent = "Added ✓";
+    button.classList.add("added");
+    setTimeout(function () {
+        button.textContent = "Add to cart";
+        button.classList.remove("added");
+    }, 1200);
+
+    // 2. the number on the cart button bounces
+    cartCount.classList.remove("bump");
+    void cartCount.offsetWidth; // restarts the bounce if they click again quickly
+    cartCount.classList.add("bump");
+
+    // 3. a small pop-up in the corner with a shortcut to the cart
+    if (toast === null) {
+        toast = document.createElement("div");
+        toast.className = "cart-toast";
+        toast.setAttribute("role", "status"); // screen readers announce it
+        document.body.appendChild(toast);
+    }
+    toast.innerHTML = `
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <span>${product.name} added to cart</span>
+        <button type="button" class="toast-view">View cart</button>
+    `;
+    toast.querySelector(".toast-view").onclick = function () {
+        bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("cartDrawer")).show();
+    };
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+    }, 2500);
 }

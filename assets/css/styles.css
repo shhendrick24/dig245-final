@@ -54,7 +54,7 @@ body {
 }
 
 .promo img {
-    margin-top: auto;    
+    margin-top: auto;
     align-self: center;
     max-width: 100%;
     max-height: 200px;
@@ -225,7 +225,7 @@ button:hover {
     max-width: 380px;
     margin: 0 auto;
     padding: 2rem 1.5rem;
-    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-family: "Space Mono", ui-monospace, monospace;
     font-size: 0.9rem;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
 }
@@ -233,8 +233,9 @@ button:hover {
 .receipt-title {
     text-align: center;
     font-size: 1.8rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin: 0;
 }
 
 .receipt-center {
@@ -282,13 +283,11 @@ button:hover {
 .barcode {
     height: 50px;
     margin-top: 1.5rem;
-    background: repeating-linear-gradient(
-        to right,
-        #000 0 2px,   transparent 2px 5px,
-        #000 5px 6px, transparent 6px 9px,
-        #000 9px 12px, transparent 12px 14px,
-        #000 14px 15px, transparent 15px 19px
-    );
+    background: repeating-linear-gradient(to right,
+            #000 0 2px, transparent 2px 5px,
+            #000 5px 6px, transparent 6px 9px,
+            #000 9px 12px, transparent 12px 14px,
+            #000 14px 15px, transparent 15px 19px);
 }
 
 /* Check out cart */
@@ -389,7 +388,8 @@ button:hover {
 /* [AI-Assisted: Claude Opus 5.5 | 2026-12-14] */
 /* Intent: Red "Only N left" tag over the photo, red viewer count under the price */
 .product-photo {
-    position: relative;   /* lets the badge sit on top of the photo */
+    position: relative;
+    /* lets the badge sit on top of the photo */
 }
 
 .badge-stock {
@@ -451,7 +451,8 @@ button:hover {
 /* [AI-Assisted: Claude Opus 5.5 | 2026-12-14] */
 /* Intent: Cart drawer rows, quantity buttons and order summary */
 .offcanvas-body.checkout {
-    border: none;          /* undo the old checkout box so it fills the drawer */
+    border: none;
+    /* undo the old checkout box so it fills the drawer */
     border-radius: 0;
     margin: 0;
     max-width: none;
@@ -563,4 +564,105 @@ button:hover {
     font-size: 1.1rem;
     font-weight: 700;
     margin-top: 1.5rem;
+}
+
+/* Logo: eye icon next to the Datazon name */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-mark {
+    height: 2rem;
+    width: auto;
+}
+
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-14] */
+/* Intent: Add-to-cart feedback: green button, bouncing cart count, pop-up in the corner */
+.product-card button.added {
+    background: var(--green);
+    color: var(--ink);
+}
+
+#cartCount.bump {
+    animation: bump 0.4s;
+}
+
+@keyframes bump {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.5);
+    }
+}
+
+.cart-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+    /* can't be clicked while it's hidden */
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.cart-toast .bi {
+    color: var(--green);
+    font-size: 1.2rem;
+}
+
+.toast-view {
+    background: #fff;
+    color: var(--ink);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+
+/* Logo in the store header and at the top of the receipt */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-mark {
+    height: 1.6rem;
+    width: auto;
+}
+
+.receipt-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.receipt-logo {
+    height: 32px;
+    /* your logo file is 32px tall, so this keeps it sharp */
+    width: auto;
 }
