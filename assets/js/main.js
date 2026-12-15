@@ -714,3 +714,12 @@ function fillCookieData() {
         addCookieLine("- Everything else on this receipt. None of it needed cookies.");
     }
 }
+
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+// Intent: Hide the "added to cart" pop-up when the cart opens, so it doesn't cover the checkout form
+document.getElementById("cartDrawer").addEventListener("show.bs.offcanvas", function () {
+    if (toast !== null) {
+        toast.classList.remove("show");
+    }
+});

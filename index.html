@@ -73,23 +73,22 @@
                 </div>
             </section>
 
-            <section id="products" class="row g-3"></section>
+            <div id="products" class="row g-3"></div>
         </div>
 
         <div id="categoryPage" hidden>
             <button id="backToShop" class="back-link" type="button">← Back to all products</button>
             <div id="categoryBanner" class="promo category-banner">
-                <h2 id="categoryTitle"></h2>
+                <h2 id="categoryTitle">Category</h2>
                 <p id="categoryText"></p>
             </div>
-            <section id="categoryProducts" class="row g-3"></section>
+            <div id="categoryProducts" class="row g-3"></div>
         </div>
 
-        <section id="products" class="row g-3"></section>
 
         <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-04, rebuilt 2026-12-14] -->
         <!-- Intent: Cart drawer with item rows, an order summary and the checkout form -->
-        <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+        <div class="offcanvas offcanvas-end" tabindex="-1" role="dialog" id="cartDrawer" aria-labelledby="cartDrawerTitle">
             <div class="offcanvas-header">
                 <h2 class="offcanvas-title" id="cartDrawerTitle">Your cart</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -112,7 +111,7 @@
                 <label for="email">Email</label>
                 <input id="email" type="email" autocomplete="email">
                 <label for="address">Address</label>
-                <input id="address" autocomplete="street-address">
+                <input id="address" autocomplete="address-line1">
                 <button id="deliveryEstimate" class="delivery-button" type="button"><i class="bi bi-geo-alt"
                         aria-hidden="true"></i> Get faster delivery estimate</button>
                 <p id="deliveryText" class="delivery-text"></p>
