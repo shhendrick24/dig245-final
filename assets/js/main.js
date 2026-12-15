@@ -454,6 +454,7 @@ function fillReceipt() {
     document.getElementById("emailValue").textContent = email || "You left this blank";
     document.getElementById("addressValue").textContent = address || "You left this blank";
     fillDeviceData();
+    fillLocationData();
 }
 
 
@@ -551,19 +552,20 @@ function fillDeviceData() {
     addDeviceLine("Dark mode", window.matchMedia("(prefers-color-scheme: dark)").matches ? "On" : "Off");
     addDeviceLine("Language", navigator.language);
     addDeviceLine("Processor cores", navigator.hardwareConcurrency);
-}
 
 
-// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
-// Intent: Battery level and charging. Only Chrome and Edge share this; Safari and Firefox block it.
-if (navigator.getBattery) {
-    navigator.getBattery().then(function (battery) {
-        let percent = Math.round(battery.level * 100) + "%";
-        let charging = battery.charging ? "charging" : "not charging";
-        addDeviceLine("Battery", percent + ", " + charging);
-    });
-} else {
-    addDeviceLine("Battery", "Hidden by your browser");
+
+    // [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+    // Intent: Battery level and charging. Only Chrome and Edge share this; Safari and Firefox block it.
+    if (navigator.getBattery) {
+        navigator.getBattery().then(function (battery) {
+            let percent = Math.round(battery.level * 100) + "%";
+            let charging = battery.charging ? "charging" : "not charging";
+            addDeviceLine("Battery", percent + ", " + charging);
+        });
+    } else {
+        addDeviceLine("Battery", "Hidden by your browser");
+    }
 }
 
 
