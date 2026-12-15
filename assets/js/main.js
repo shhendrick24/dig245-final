@@ -453,6 +453,7 @@ function fillReceipt() {
     document.getElementById("nameValue").textContent = name || "You left this blank";
     document.getElementById("emailValue").textContent = email || "You left this blank";
     document.getElementById("addressValue").textContent = address || "You left this blank";
+    fillDeviceData();
 }
 
 
@@ -495,4 +496,139 @@ function showAddedFeedback(button, product) {
     toastTimer = setTimeout(function () {
         toast.classList.remove("show");
     }, 2500);
+}
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+// Intent: List what the browser reveals about their device, without asking permission
+function addDeviceLine(label, value) {
+    let line = document.createElement("div");
+    line.className = "receipt-line";
+    line.innerHTML = "<span>" + label + "</span><span>" + value + "</span>";
+    document.getElementById("deviceValue").appendChild(line);
+}
+
+function fillDeviceData() {
+    let info = navigator.userAgent;
+    document.getElementById("deviceValue").innerHTML = "";
+
+    let device = "Computer";
+    let system = "Unknown";
+    if (info.includes("iPhone")) {
+        device = "Phone";
+        system = "iPhone (iOS)";
+    } else if (info.includes("iPad")) {
+        device = "Tablet";
+        system = "iPad";
+    } else if (info.includes("Android")) {
+        device = "Phone";
+        system = "Android";
+    } else if (info.includes("Mac")) {
+        system = "Mac";
+    } else if (info.includes("Windows")) {
+        system = "Windows";
+    } else if (info.includes("CrOS")) {
+        system = "Chromebook";
+    } else if (info.includes("Linux")) {
+        system = "Linux";
+    }
+
+    let browser = "Unknown";
+    if (info.includes("Edg")) {
+        browser = "Edge";
+    } else if (info.includes("Chrome")) {
+        browser = "Chrome";
+    } else if (info.includes("Firefox")) {
+        browser = "Firefox";
+    } else if (info.includes("Safari")) {
+        browser = "Safari";
+    }
+
+    addDeviceLine("Device", device);
+    addDeviceLine("System", system);
+    addDeviceLine("Browser", browser);
+    addDeviceLine("Screen", screen.width + " × " + screen.height);
+    addDeviceLine("Touchscreen", navigator.maxTouchPoints > 0 ? "Yes" : "No");
+    addDeviceLine("Dark mode", window.matchMedia("(prefers-color-scheme: dark)").matches ? "On" : "Off");
+    addDeviceLine("Language", navigator.language);
+    addDeviceLine("Processor cores", navigator.hardwareConcurrency);
+}
+
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+// Intent: Battery level and charging. Only Chrome and Edge share this; Safari and Firefox block it.
+if (navigator.getBattery) {
+    navigator.getBattery().then(function (battery) {
+        let percent = Math.round(battery.level * 100) + "%";
+        let charging = battery.charging ? "charging" : "not charging";
+        addDeviceLine("Battery", percent + ", " + charging);
+    });
+} else {
+    addDeviceLine("Battery", "Hidden by your browser");
+}
+
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+// Intent: Get latitude and longitude two ways: a silent guess from their internet connection,
+// and their exact spot through a "delivery estimate" button that triggers the browser's Allow pop-up
+let ipGuess = null;               // filled in by the silent lookup
+let exactSpot = null;             // filled in only if they click Allow
+let locationAnswer = "not asked"; // becomes "allowed" or "blocked"
+
+fetch("https://get.geojs.io/v1/ip/geo.json")
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (data) {
+        ipGuess = data;
+    })
+    .catch(function () {
+        ipGuess = null;
+    });
+
+let deliveryText = document.getElementById("deliveryText");
+
+document.getElementById("deliveryEstimate").onclick = function () {
+    deliveryText.textContent = "Checking...";
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            // they clicked Allow
+            exactSpot = position.coords;
+            locationAnswer = "allowed";
+            deliveryText.textContent = "Good news! Arrives in 2 days.";
+        },
+        function () {
+            // they clicked Block (or the browser blocked it)
+            locationAnswer = "blocked";
+            deliveryText.textContent = "We need your location to estimate delivery.";
+        }
+    );
+};
+
+function addLocationLine(label, value) {
+    let line = document.createElement("div");
+    line.className = "receipt-line";
+    line.innerHTML = "<span>" + label + "</span><span>" + value + "</span>";
+    document.getElementById("locationValue").appendChild(line);
+}
+
+function fillLocationData() {
+    document.getElementById("locationValue").innerHTML = "";
+
+    if (ipGuess && ipGuess.latitude) {
+        addLocationLine("Our guess", Number(ipGuess.latitude).toFixed(2) + ", " + Number(ipGuess.longitude).toFixed(2));
+        if (ipGuess.city) {
+            addLocationLine("Near", ipGuess.city + ", " + ipGuess.region);
+        }
+    } else {
+        addLocationLine("Our guess", "Blocked by your browser");
+    }
+
+    if (locationAnswer === "allowed") {
+        addLocationLine("You gave us", exactSpot.latitude.toFixed(4) + ", " + exactSpot.longitude.toFixed(4));
+        addLocationLine("Accurate to", Math.round(exactSpot.accuracy) + " meters");
+    } else if (locationAnswer === "blocked") {
+        addLocationLine("You gave us", "Nothing. You said no.");
+    } else {
+        addLocationLine("You gave us", "Nothing. You skipped the delivery estimate.");
+    }
 }

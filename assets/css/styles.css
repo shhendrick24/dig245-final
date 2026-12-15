@@ -663,6 +663,22 @@ button:hover {
 
 .receipt-logo {
     height: 32px;
-    /* your logo file is 32px tall, so this keeps it sharp */
     width: auto;
+}
+
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-15] */
+/* Intent: Delivery estimate button looks like a small helpful extra, not a big ask */
+.delivery-button {
+    margin-top: 0.75rem;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 0.85rem;
+}
+
+.delivery-text {
+    font-size: 0.85rem;
+    color: #2a7a4f;
+    margin: 0.4rem 0 0;
 }

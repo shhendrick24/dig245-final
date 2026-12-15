@@ -104,6 +104,8 @@
                 <input id="email" type="email" autocomplete="email">
                 <label for="address">Address</label>
                 <input id="address" autocomplete="street-address">
+                <button id="deliveryEstimate" class="delivery-button" type="button"><i class="bi bi-geo-alt" aria-hidden="true"></i> Get faster delivery estimate</button>
+                <p id="deliveryText" class="delivery-text"></p>
                 <button id="placeOrder" type="button">Place order</button>
             </div>
         </div>
@@ -138,10 +140,14 @@
 
             <h2>Items collected</h2>
 
+            <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-15] -->
+            <!-- Intent: Location item with time zone, a silent guess from their internet connection, and their exact spot if they allowed it -->
             <div class="receipt-item">
                 <div class="receipt-line"><span>Your location</span><span>FREE</span></div>
                 <p class="receipt-value" id="timeValue">—</p>
-                <p class="receipt-how">Your browser tells every site your time zone.</p>
+                <div class="receipt-value" id="locationValue">—</div>
+                <p class="receipt-how">Your time zone came from your browser. Our guess came from your internet
+                    connection. The exact spot came from the "delivery estimate" button.</p>
             </div>
 
             <div class="receipt-item">
@@ -163,6 +169,13 @@
             </div>
 
             <div class="receipt-item">
+                <div class="receipt-line"><span>Your device</span><span>FREE</span></div>
+                <div class="receipt-value" id="deviceValue">—</div>
+                <p class="receipt-how">Your browser hands all of this to every site you visit.
+                </p>
+            </div>
+
+            <div class="receipt-item">
                 <div class="receipt-line"><span>Your name</span><span>FREE</span></div>
                 <p class="receipt-value" id="nameValue">—</p>
                 <p class="receipt-how">Saved from checkout.</p>
@@ -178,10 +191,6 @@
                 <div class="receipt-line"><span>Your address</span><span>FREE</span></div>
                 <p class="receipt-value" id="addressValue">—</p>
                 <p class="receipt-how">Saved from checkout.</p>
-            </div>
-
-            <div class="receipt-line receipt-total">
-                <span>We paid you</span><span>$0.00</span>
             </div>
 
             <h2>Return policy</h2>
