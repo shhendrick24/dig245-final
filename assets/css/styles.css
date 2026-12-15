@@ -692,3 +692,40 @@ button:hover {
     font-weight: 700;
     margin-top: 0.5rem;
 }
+
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-15] */
+/* Intent: Welcome screen that covers the store like its own page */
+#intro {
+    border: none;
+    background: transparent;
+    max-width: 460px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+#intro::backdrop {
+    background: #fff;
+    /* solid white hides the store until they click Start shopping */
+}
+
+.intro-logo {
+    height: 40px;
+    width: auto;
+}
+
+.intro-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 1rem 0;
+}
+
+#startShopping {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: var(--pink);
+}

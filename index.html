@@ -16,6 +16,15 @@
 <body>
 
     <!-- visible content goes here -->
+    <!-- [AI-Assisted: Claude Opus 5.5 | 2026-12-15] -->
+    <!-- Intent: Welcome screen explaining the mock store, shown before the cookie pop-up -->
+    <dialog id="intro">
+        <img src="assets/img/logo.png" alt="" class="intro-logo">
+        <h2 class="intro-title">Welcome to Datazon</h2>
+        <p>This is a mock online store for a class project. You won't be charged for anything in the store.</p>
+        <p>Shop the way you normally would: browse, add what you like to your cart, and check out when you're ready.</p>
+        <button id="startShopping" type="button">Start shopping</button>
+    </dialog>
     <dialog id="cookies">
         <h3>We value your privacy</h3>
         <p>We use strictly necessary cookies to provide the services you request and make our website function properly.
@@ -104,7 +113,8 @@
                 <input id="email" type="email" autocomplete="email">
                 <label for="address">Address</label>
                 <input id="address" autocomplete="street-address">
-                <button id="deliveryEstimate" class="delivery-button" type="button"><i class="bi bi-geo-alt" aria-hidden="true"></i> Get faster delivery estimate</button>
+                <button id="deliveryEstimate" class="delivery-button" type="button"><i class="bi bi-geo-alt"
+                        aria-hidden="true"></i> Get faster delivery estimate</button>
                 <p id="deliveryText" class="delivery-text"></p>
                 <button id="placeOrder" type="button">Place order</button>
             </div>

@@ -14,7 +14,20 @@ let popup = document.getElementById("cookies");
 let acceptButton = document.getElementById("acceptCookies");
 let rejectButton = document.getElementById("rejectCookies");
 
-popup.showModal(); // show the pop-up when page opens
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+// Intent: Show a welcome screen first; the cookie pop-up appears after they click Start shopping
+let intro = document.getElementById("intro");
+intro.showModal();
+
+intro.addEventListener("cancel", function (event) {
+    event.preventDefault(); // stops Esc from skipping the intro
+});
+
+document.getElementById("startShopping").onclick = function () {
+    intro.close();
+    popup.showModal();
+    startTime = Date.now(); // time the cookie decision from when the pop-up appears, not from page load
+};
 
 popup.addEventListener("cancel", function (event) {
     event.preventDefault(); // stops Esc from closing the popup
@@ -128,9 +141,9 @@ for (let i = 0; i < products.length; i++) {
     // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
     // Intent: Randomly give each product one badge or none: about 1/3 stock, 1/3 viewers, 1/3 nothing
     let roll = Math.random(); // a random decimal from 0 to 1
-    if (roll < 0.33) {
+    if (roll < 0.15) {
         products[i].badge = "stock";
-    } else if (roll < 0.66) {
+    } else if (roll < 0.30) {
         products[i].badge = "viewers";
     } else {
         products[i].badge = "none";
