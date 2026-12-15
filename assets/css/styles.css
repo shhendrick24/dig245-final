@@ -682,3 +682,13 @@ button:hover {
     color: #2a7a4f;
     margin: 0.4rem 0 0;
 }
+
+.cookie-gave p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.cookie-gave .cookie-heading {
+    font-weight: 700;
+    margin-top: 0.5rem;
+}

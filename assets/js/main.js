@@ -25,6 +25,7 @@ acceptButton.onclick = function () {
     secondsToDecide = (Date.now() - startTime) / 1000;
     popup.close();
     startShopTimer();
+    saveTrackingCookie();
 }
 
 rejectButton.onclick = function () {
@@ -455,6 +456,7 @@ function fillReceipt() {
     document.getElementById("addressValue").textContent = address || "You left this blank";
     fillDeviceData();
     fillLocationData();
+    fillCookieData();
 }
 
 
@@ -632,5 +634,70 @@ function fillLocationData() {
         addLocationLine("You gave us", "Nothing. You said no.");
     } else {
         addLocationLine("You gave us", "Nothing. You skipped the delivery estimate.");
+    }
+}
+
+
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-15]
+// Intent: Accepting saves a real tracking cookie (an ID and a visit count) that lasts a year,
+// and the receipt spells out what accepting gave us, or what rejecting didn't protect
+let trackingId = "";
+let visitCount = 0;
+
+// find one cookie by name in the browser's cookie list
+function readCookie(name) {
+    let cookies = document.cookie.split("; ");
+    for (let i = 0; i < cookies.length; i++) {
+        let pair = cookies[i].split("=");
+        if (pair[0] === name) {
+            return pair[1];
+        }
+    }
+    return "";
+}
+
+function saveTrackingCookie() {
+    trackingId = readCookie("datazon_id");
+    if (trackingId === "") {
+        trackingId = Math.random().toString(36).slice(2, 8).toUpperCase(); // a random ID like "K7Q2X9"
+    }
+    visitCount = Number(readCookie("datazon_visits") || 0) + 1;
+
+    let oneYear = 60 * 60 * 24 * 365; // in seconds
+    document.cookie = "datazon_id=" + trackingId + "; max-age=" + oneYear + "; path=/";
+    document.cookie = "datazon_visits=" + visitCount + "; max-age=" + oneYear + "; path=/";
+}
+
+function addCookieLine(text, isHeading) {
+    let line = document.createElement("p");
+    line.textContent = text;
+    if (isHeading) {
+        line.className = "cookie-heading";
+    }
+    document.getElementById("cookieGave").appendChild(line);
+}
+
+function fillCookieData() {
+    document.getElementById("cookieGave").innerHTML = "";
+
+    if (cookieChoice === "Accept all") {
+        addCookieLine("What accepting gave us:", true);
+        addCookieLine("+ A tracking cookie in your browser: datazon_id=" + trackingId + ", saved for 1 year");
+        if (visitCount > 1) {
+            addCookieLine("+ Proof you came back. This is visit #" + visitCount + ".");
+        } else {
+            addCookieLine("+ A way to recognize you the next time you visit");
+        }
+        addCookieLine("+ Permission to share your data with our \"partners\"");
+        addCookieLine("+ A way for ad companies to follow you to other sites");
+    } else {
+        let oldId = readCookie("datazon_id");
+        addCookieLine("What rejecting gave you:", true);
+        if (oldId !== "") {
+            addCookieLine("- Not much. The cookie from your last visit is still here: datazon_id=" + oldId);
+        } else {
+            addCookieLine("- No tracking cookie saved");
+        }
+        addCookieLine("- Everything else on this receipt. None of it needed cookies.");
     }
 }
