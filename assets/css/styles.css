@@ -447,3 +447,120 @@ button:hover {
     color: #888;
     font-size: 0.85rem;
 }
+
+/* [AI-Assisted: Claude Opus 5.5 | 2026-12-14] */
+/* Intent: Cart drawer rows, quantity buttons and order summary */
+.offcanvas-body.checkout {
+    border: none;          /* undo the old checkout box so it fills the drawer */
+    border-radius: 0;
+    margin: 0;
+    max-width: none;
+}
+
+.cart-empty {
+    color: #666;
+}
+
+.cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item img,
+.cart-photo-placeholder {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info p {
+    margin: 0;
+}
+
+.cart-item-name {
+    font-weight: 600;
+}
+
+.cart-item-price {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.cart-item-total {
+    font-weight: 600;
+    margin: 0;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.qty button {
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.qty .remove-item {
+    width: auto;
+    border: none;
+    font-size: 0.8rem;
+    color: #666;
+    text-decoration: underline;
+}
+
+.urgency {
+    color: #c4161c;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+}
+
+.cart-summary {
+    background: #f6f6f6;
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.summary-total {
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.checkout-heading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+}

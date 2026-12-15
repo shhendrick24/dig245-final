@@ -108,16 +108,16 @@ let products = [
     { name: "Phone charger", price: 15, label: "Did you forget?", image: "assets/img/charger.jpg", categories: ["tech", "gifts"] },
     { name: "Coffee maker", price: 89, label: "Buy again", image: "assets/img/coffee.jpg", categories: ["new"] },
     { name: "Yoga mat", price: 30, label: "Keep shopping for", image: "assets/img/yoga-mat.jpg", categories: ["new"] },
-    { name: "Wool sweater", price: 45, label: "New arrival", image: "assets/img/sweater.jpg", categories: ["new"] },
-    { name: "Tablet", price: 199, label: "On sale", image: "assets/img/tablet.jpg", categories: ["tech"] },
-    { name: "Uno card game", price: 8, label: "Gifts under $30", image: "assets/img/uno.jpg", categories: ["gifts"] },
+    { name: "Wool sweater", price: 45, label: "Picked for your weather", image: "assets/img/sweater.jpg", categories: ["new"] },
+    { name: "Tablet", price: 199, label: "Price just dropped", image: "assets/img/tablet.jpg", categories: ["tech"] },
+    { name: "Uno card game", price: 8, label: "Others also bought", image: "assets/img/uno.jpg", categories: ["gifts"] },
 
     // PLACEHOLDERS: swap in a real name, price and image (e.g. "assets/img/lamp.jpg") when you have photos
-    { name: "Desk lamp", price: 35, label: "New arrival", image: "", categories: ["new"] },
-    { name: "Smart watch", price: 129, label: "Trending", image: "", categories: ["tech"] },
-    { name: "Scented candle", price: 18, label: "Gifts under $30", image: "", categories: ["gifts"] },
-    { name: "Water bottle", price: 22, label: "Popular", image: "", categories: ["gifts"] },
-    { name: "Backpack", price: 55, label: "Recommended", image: "", categories: [] }
+    { name: "Desk lamp", price: 35, label: "Just landed", image: "", categories: ["new"] },
+    { name: "Smart watch", price: 129, label: "Trending near you", image: "", categories: ["tech"] },
+    { name: "Scented candle", price: 18, label: "Based on your history", image: "", categories: ["gifts"] },
+    { name: "Water bottle", price: 22, label: "Frequently bought together", image: "", categories: ["gifts"] },
+    { name: "Backpack", price: 55, label: "Back in stock", image: "", categories: [] }
 ];
 
 // [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
@@ -137,33 +137,112 @@ for (let i = 0; i < products.length; i++) {
 }
 
 let productList = document.getElementById("products");
-let cartText = document.getElementById("cart");
+// [AI-Assisted: Claude Opus 5.5 | 2026-12-14]
+// Intent: Cart stores each product once with a quantity, and shows rows with photo, +/-, remove and a summary
+// each item in the cart looks like { product: {...}, qty: 2 }
 let cartCount = document.getElementById("cartCount");
+let cartItems = document.getElementById("cartItems");
+let cartEmpty = document.getElementById("cartEmpty");
+let cartSummary = document.getElementById("cartSummary");
+let urgency = document.getElementById("urgency");
+let TAX_RATE = 0.0725; // 7.25% sales tax
+
+function addToCart(product) {
+    // if it's already in the cart, add one more instead of a second row
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].product === product) {
+            cart[i].qty += 1;
+            updateCart();
+            return;
+        }
+    }
+    cart.push({ product: product, qty: 1 });
+    updateCart();
+}
+
+function cartSubtotal() {
+    let subtotal = 0;
+    for (let i = 0; i < cart.length; i++) {
+        subtotal += cart[i].product.price * cart[i].qty;
+    }
+    return subtotal;
+}
+
+function money(amount) {
+    return "$" + amount.toFixed(2); // 5 becomes "$5.00"
+}
 
 function updateCart() {
-    let names = [];
-    let total = 0;
+    let count = 0;
+    cartItems.innerHTML = ""; // clear the old rows, then rebuild them
+
     for (let i = 0; i < cart.length; i++) {
-        names.push(cart[i].name);
-        total += cart[i].price;
-    }
-    cartCount.textContent = cart.length;
-    if (cart.length === 0) {
-        cartText.textContent = "Your cart is empty.";
-    } else {
-        cartText.textContent = names.join(", ") + " — Total: $" + total;
-        let urgency = document.getElementById("urgency");
-        if (cart.length === 0) {
-            urgency.hidden = true;
-        } else {
-            let lastItem = cart[cart.length - 1];
-            if (lastItem.badge === "stock") {
-                urgency.textContent = "Hurry! " + lastItem.name + ": only " + lastItem.stockLeft + " left at this price.";
-            } else {
-                urgency.textContent = "Hurry! " + lastItem.viewers + " people are looking at " + lastItem.name + " right now.";
-            }
-            urgency.hidden = false;
+        let item = cart[i];
+        count += item.qty;
+
+        let photo = `<img src="${item.product.image}" alt="${item.product.name}">`;
+        if (item.product.image === "") {
+            photo = `<div class="cart-photo-placeholder"></div>`;
         }
+
+        let row = document.createElement("li");
+        row.className = "cart-item";
+        row.innerHTML = `
+            ${photo}
+            <div class="cart-item-info">
+                <p class="cart-item-name">${item.product.name}</p>
+                <p class="cart-item-price">${money(item.product.price)} each</p>
+                <div class="qty">
+                    <button type="button" class="qty-minus" aria-label="Remove one">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" class="qty-plus" aria-label="Add one">+</button>
+                    <button type="button" class="remove-item">Remove</button>
+                </div>
+            </div>
+            <p class="cart-item-total">${money(item.product.price * item.qty)}</p>
+        `;
+
+        row.querySelector(".qty-plus").onclick = function () {
+            item.qty += 1;
+            updateCart();
+        };
+        row.querySelector(".qty-minus").onclick = function () {
+            item.qty -= 1;
+            if (item.qty === 0) {
+                cart.splice(cart.indexOf(item), 1); // take it out of the cart at 0
+            }
+            updateCart();
+        };
+        row.querySelector(".remove-item").onclick = function () {
+            cart.splice(cart.indexOf(item), 1);
+            updateCart();
+        };
+
+        cartItems.appendChild(row);
+    }
+
+    // cart button count, empty message and summary box
+    cartCount.textContent = count;
+    cartEmpty.hidden = cart.length > 0;
+    cartSummary.hidden = cart.length === 0;
+
+    let subtotal = cartSubtotal();
+    let tax = subtotal * TAX_RATE;
+    document.getElementById("subtotal").textContent = money(subtotal);
+    document.getElementById("tax").textContent = money(tax);
+    document.getElementById("total").textContent = money(subtotal + tax);
+
+    // fake urgency message about the last thing they added
+    if (cart.length === 0) {
+        urgency.hidden = true;
+    } else {
+        let lastItem = cart[cart.length - 1].product;
+        if (lastItem.badge === "stock") {
+            urgency.textContent = "Hurry! " + lastItem.name + ": only " + lastItem.stockLeft + " left at this price.";
+        } else {
+            urgency.textContent = "Hurry! " + lastItem.viewers + " people are looking at " + lastItem.name + " right now.";
+        }
+        urgency.hidden = false;
     }
 }
 
@@ -200,8 +279,7 @@ function makeProductCard(product, i) {
     button.type = "button";
     button.textContent = "Add to cart";
     button.onclick = function () {
-        cart.push(product);
-        updateCart();
+        addToCart(product);
     };
     card.appendChild(button);
 
@@ -323,18 +401,18 @@ function fillReceipt() {
 
     // items purchased
     let productsBox = document.getElementById("receiptProducts");
-    let total = 0;
     if (cart.length === 0) {
         productsBox.textContent = "Nothing. We collected anyway.";
     }
     for (let i = 0; i < cart.length; i++) {
+        let item = cart[i];
         let line = document.createElement("div");
         line.className = "receipt-line";
-        line.innerHTML = "<span>" + cart[i].name + "</span><span>$" + cart[i].price + "</span>";
+        line.innerHTML = "<span>" + item.product.name + " x" + item.qty + "</span><span>" + money(item.product.price * item.qty) + "</span>";
         productsBox.appendChild(line);
-        total += cart[i].price;
     }
-    document.getElementById("receiptPaid").textContent = "$" + total;
+    let subtotal = cartSubtotal();
+    document.getElementById("receiptPaid").textContent = money(subtotal + subtotal * TAX_RATE);
 
     // items collected
     document.getElementById("timeValue").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
